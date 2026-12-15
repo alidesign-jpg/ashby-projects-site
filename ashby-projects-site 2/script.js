@@ -98,12 +98,8 @@
   const asiaTour = events.find(e => e.id === 'brianna-baxter-asia-tour');
   const eventHref = e => 'event.html?event=' + e.id;
   const casa = upcomingEvents.find(e => e.id.startsWith('clubcasa-'));
-  if (casa && $('#clubcasa .clubcasa-detail-art')) {
-    const art = $('#clubcasa .clubcasa-detail-art');
-    art.src = media + casa.flyer;
-    art.alt = casa.name;
-    art.style.objectFit = 'contain';
-    const details = $('#clubcasa .text-link');
+  const details = $('#clubcasa .text-link');
+  if (casa && details) {
     details.href = eventHref(casa);
     details.textContent = 'EVENT DETAILS ↗';
   }
